@@ -1,4 +1,4 @@
-# Prometheus / Grafana
+
 
 ## Prometheus
 Endpoint : `http://prometheus.confluentps.io`
