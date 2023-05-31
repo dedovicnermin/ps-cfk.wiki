@@ -6,50 +6,11 @@
 
 ## Deploy Oracle 19.3.0
 
-### terraform update (update to bake configurability tbd)
-To deploy the database infra, create a new node group with singe instance e2 VM. In GKE-based environment, the following can be pasted into [gke.tf](https://github.com/dedovicnermin/ps-cfk/blob/master/ps-cfk-tf/gke/gke.tf):
+### terraform update 
+To deploy the database infra, bump `node_count_ora` in `terraform.tfvars` to `1`
 
-```hcl
-resource "google_container_node_pool" "ora_nodes" {
-  name           = "${var.owner_label}-ora"
-  location       = var.region
-  cluster        = google_container_cluster.gke_cluster.name
-  node_count     = "1"
-  node_locations = var.node_locations
-  node_config {
-    oauth_scopes = [
-      "https://www.googleapis.com/auth/logging.write",
-      "https://www.googleapis.com/auth/monitoring",
-      "https://www.googleapis.com/auth/devstorage.read_only",
-      "https://www.googleapis.com/auth/servicecontrol",
-      "https://www.googleapis.com/auth/service.management.readonly",
-      "https://www.googleapis.com/auth/trace.append"
-    ]
 
-    labels = {
-      owner   = var.owner_label
-      app     = "oracle"
-      cluster = var.cluster_name
-    }
-    # preemptible  = true
-    machine_type = "e2-standard-4"
-    image_type   = "COS_CONTAINERD"
-    disk_type    = "pd-balanced"
-    disk_size_gb = var.node_disk_size_gb_gen
-    taint        = [
-      {
-        effect = "NO_SCHEDULE"
-        key    = "app"
-        value  = "oracle"
-      }
-    ]
-    metadata = {
-      disable-legacy-endpoints = "true"
-      owner                    = var.owner_label
-    }
-  }
-}
-```
+
 
 ### Build and Apply : Oracle19 K8 Deployment 
 
