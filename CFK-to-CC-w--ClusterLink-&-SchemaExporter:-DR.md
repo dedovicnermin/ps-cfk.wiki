@@ -1,6 +1,7 @@
 # Overview
 Demonstrate DR on CFK (src) and CC (dest). 
-Demo : TODO
+
+Demo : [here](https://youtube.com/live/MgbQrtMbmg8)
 
 # Prerequisites 
 1. PSCFK infra deployed in DEV environment [(using these commands)](https://github.com/dedovicnermin/ps-cfk/wiki/Deployments-(GKE)#with_prometheus)
