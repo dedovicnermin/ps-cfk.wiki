@@ -10,10 +10,12 @@
 
 ```
 cd ps-cfk-infra
-kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | kubectl create -f -
-kustomize build environments/gke/0_dev/with_prometheus/ | kubectl apply -f -
-cd ../ps-cfk-app
-kustomize build environments/0_dev/cfrbs | kubectl apply -f -
+
+alias k=kubectl
+
+export PSCFK=/path/to/root/ps-cfk
+
+date; kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | k create -f -; sleep 120; kustomize build environments/gke/0_dev/with_prometheus/ | k apply -f -; sleep 60; kustomize build $PSCFK/ps-cfk-app/environments/0_dev/cfrbs | k apply -f -; ./output_hosts.sh dev gke;  date
 ```
 
 ## with_datadog
@@ -39,10 +41,12 @@ kustomize build environments/0_dev/cfrbs | kubectl apply -f -
 
 ```
 cd ps-cfk-infra
-kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | kubectl create -f -
-kustomize build environments/gke/1_test/with_prometheus/ | kubectl apply -f -
-cd ../ps-cfk-app
-kustomize build environments/1_test/cfrbs | kubectl apply -f -
+
+alias k=kubectl
+
+export PSCFK=/path/to/root/ps-cfk
+
+date; kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | k create -f -; sleep 120; kustomize build environments/gke/1_test/with_prometheus/ | k apply -f -; sleep 60; kustomize build $PSCFK/ps-cfk-app/environments/1_test/cfrbs | k apply -f -; ./output_hosts.sh test gke;  date
 ```
 
 ## with_datadog
@@ -69,10 +73,12 @@ kustomize build environments/1_test/cfrbs | kubectl apply -f -
 
 ```
 cd ps-cfk-infra
-kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | kubectl create -f -
-kustomize build environments/gke/2_qa/with_prometheus/ | kubectl apply -f -
-cd ../ps-cfk-app
-kustomize build environments/2_qa/cfrbs | kubectl apply -f -
+
+alias k=kubectl
+
+export PSCFK=/path/to/root/ps-cfk
+
+date; kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | k create -f -; sleep 120; kustomize build environments/gke/2_qa/with_prometheus/ | k apply -f -; sleep 60; kustomize build $PSCFK/ps-cfk-app/environments/2_qa/cfrbs | k apply -f -; ./output_hosts.sh qa gke;  date
 ```
 
 
@@ -102,10 +108,12 @@ kustomize build environments/2_qa/cfrbs | kubectl apply -f -
 
 ```
 cd ps-cfk-infra
-kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | kubectl create -f -
-kustomize build environments/gke/3_prod/with_prometheus/ | kubectl apply -f -
-cd ../ps-cfk-app
-kustomize build environments/3_prod/cfrbs | kubectl apply -f -
+
+alias k=kubectl
+
+export PSCFK=/path/to/root/ps-cfk
+
+date; kustomize build --enable-helm environments/rbac_ingress_init/with_observability/prometheus | k create -f -; sleep 120; kustomize build environments/gke/3_prod/with_prometheus/ | k apply -f -; sleep 60; kustomize build $PSCFK/ps-cfk-app/environments/3_prod/cfrbs | k apply -f -; ./output_hosts.sh prod gke;  date
 ```
 
 
